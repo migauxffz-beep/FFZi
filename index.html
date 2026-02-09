@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aux</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background-color: #0a0a0f;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Tela de login */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .login-box {
+      background: rgba(0, 0, 70, 0.9); /* azul escuro */
+      border: 2px solid #0040a0;       /* azul mais claro */
+      box-shadow: 0 0 25px rgba(0, 0, 255, 0.3); /* brilho azul */
+      border-radius: 15px;
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 15px;
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 1em;
+      background-color: #1a001f;
+      color: white;
+    }
+
+    .login-box button {
+      background-color: #0040a0; /* azul */
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background-color: #002a70; /* azul mais escuro */
+    }
+
+    /* Painel */
+    #panel {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: rgba(17,17,17,0.85);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,255,0.12);
+      padding: 20px;
+      width: 350px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .header {
+      color: #0040a0; /* azul */
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      text-transform: lowercase;
+      letter-spacing: 0.6px;
+    }
+
+    .options {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #0040a0; /* azul */
+      margin-right: 8px;
+    }
+
+    .slider {
+      width: 100%;
+      accent-color: #0040a0; /* azul */
+      margin: 10px 0;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #0040a0; /* azul */
+      background-color: #1a1a1a;
+      color: white;
+    }
+
+    .inject {
+      background-color: #0040a0; /* azul */
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+ </head>
+ <body>
+  <canvas id="bg"></canvas>
+  <!-- Tela de login -->
+  <div id="login-screen">
+   <div class="login-box">
+    <h2>acesso</h2>
+    <input type="text" id="keyInput" placeholder="Digite sua key">
+    <button onclick="verificarKey()">ENTRAR</button>
+    <p id="error" style="color:red; margin-top:10px; display:none;">Key inválida!</p>
+   </div>
+  </div>
+  <!-- Painel -->
+  <div id="panel" class="flex">
+   <div class="container">
+    <div class="header">Miguelffz</div>
+    <div class="options">
+     <label><input type="checkbox">Aimbot 60%</label>
+     <label><input type="checkbox">no recoin 40%</label>
+     <label><input type="checkbox">aumentar prec</label>
+     <label><input type="checkbox">Ignorar alvos caídos</label>
+     <p>fov: <span id="fovValue">97.0</span></p>
+     <input type="range" class="slider" min="0" max="360" value="97" id="fovRange">
+     <select>
+       <option>Auxilio recoin</option><90%
+       <option>Auxilio sensi</option><70%
+       <option>Auxilio head</option><70%
+     </select>
+     <button class="inject" onclick="abrirFreeFire()">INICIAR</button>
+    </div>
+   </div>
+  </div>
+
+  <script>
+    const fovRange = document.getElementById('fovRange');
+    const fovValue = document.getElementById('fovValue');
+    const loginScreen = document.getElementById('login-screen');
+    const panel = document.getElementById('panel');
+    const errorText = document.getElementById('error');
+
+    fovRange.addEventListener('input', () => {
+      fovValue.textContent = fovRange.value;
+    });
+
+    function verificarKey() {
+      const key = document.getElementById('keyInput').value.trim();
+      if (key === "Vip") {
+        loginScreen.style.display = "none";
+        panel.style.display = "flex";
+      } else {
+        errorText.style.display = "block";
+      }
+    }
+
+    function abrirFreeFire() {
+      const timeout = setTimeout(() => {
+        alert("Nenhuma versão do Free Fire encontrada no dispositivo.");
+      }, 2000);
+
+      const link = document.createElement("a");
+      link.href = "freefire://";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      window.addEventListener("blur", () => clearTimeout(timeout));
+    }
+  </script>
+
+  <!-- Efeito de partículas azuis -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('bg');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let DPR = Math.max(1, window.devicePixelRatio || 1);
+      let particles = [];
+
+      const config = {
+        baseCount: 60,
+        maxSize: 6,
+        minSize: 1.2,
+        speed: 0.2,
+        hueBase: 220, // azul escuro
+        hueRange: 30,
+        glow: true,
+      };
+
+      function resize() {
+        DPR = Math.max(1, window.devicePixelRatio || 1);
+        canvas.width = Math.floor(innerWidth * DPR);
+        canvas.height = Math.floor(innerHeight * DPR);
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+        ctx.scale(DPR, DPR);
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const area = innerWidth * innerHeight;
+        const count = Math.max(25, Math.floor(config.baseCount * (area / (1280 * 720))));
+        for (let i = 0; i < count; i++) particles.push(createParticle());
+      }
+
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+
+      function createParticle() {
+        const size = rand(config.minSize, config.maxSize);
+        const speed = rand(0.2 * config.speed, 1.6 * config.speed);
+        const angle = Math.random() * Math.PI * 2;
+        const hue = config.hueBase + rand(-config.hueRange/2, config.hueRange/2);
+        return {
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed * 0.6,
+          size,
+          baseSize: size,
+          hue,
+          alpha: rand(0.3, 0.95),
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function drawParticle(p) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 60%, ${p.alpha})`;
+        ctx.shadowColor = `hsla(${p.hue}, 80%, 60%, ${p.alpha})`;
+        ctx.shadowBlur = Math.max(8, p.size * 3);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function updateParticles() {
+        for (let p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.02;
+          p.size = p.baseSize + Math.sin(p.phase) * (p.baseSize * 0.45);
+
+          if (p.x < -20) p.x = innerWidth + 20;
+          if (p.x > innerWidth + 20) p.x = -20;
+          if (p.y < -20) p.y = innerHeight + 20;
+          if (p.y > innerHeight + 20) p.y = -20;
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (let p of particles) drawParticle(p);
+        updateParticles();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      loop();
+    })();
+  </script>
+ </body>
+  </html>
